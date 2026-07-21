@@ -32,20 +32,32 @@ Přístup na routy hlídá `AuthGuardService` (`src/app/services/auth-guard.serv
 
 ## Konfigurace
 
-URL backendu se nastavuje v `src/app/services/app-settings.service.ts` (`adminApiBaseUrl`) — pro lokální vývoj typicky `http://localhost:8181`, pro produkci URL produkčního API.
+URL backendu (`adminApiBaseUrl`) se nastavuje přes Angular environments v `src/environments/`:
+
+| Soubor | Konfigurace buildu | Backend |
+|---|---|---|
+| `environment.ts` | `development` (výchozí pro `npm start`) | `http://localhost:8181` |
+| `environment.nkp.ts` | `production-nkp` | `https://api.validator.nkp.cz` |
+| `environment.trinera.ts` | `production-trinera` | `https://api.validator.trinera.cloud` |
+
+Aplikace hodnoty čte přes `AppSettingsService` (`src/app/services/app-settings.service.ts`).
 
 ## Vývoj
 
 ```bash
 npm install
-npm start        # dev server na http://localhost:4200
+npm start        # dev server na http://localhost:4200, backend na localhost:8181
 ```
 
 ## Build
 
 ```bash
-npm run build    # výstup v dist/
+npm run build:nkp        # produkční build pro instalaci NKP
+npm run build:trinera    # produkční build pro instalaci Trinera
+npm run build            # bez určení konfigurace = production-nkp, bez zipu
 ```
+
+Výstup je v `dist/komplexni-validator/`. Skripty `build:nkp` a `build:trinera` navíc výstup zabalí do `dist/komplexni-validator-web-frontend-nkp.zip`, resp. `dist/komplexni-validator-web-frontend-trinera.zip`.
 
 ## Testy
 

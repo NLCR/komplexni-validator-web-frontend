@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:nkp": "ng build --configuration production-nkp && cd dist && rm -f komplexni-validator-web-frontend-nkp.zip && zip -qr komplexni-validator-web-frontend-nkp.zip komplexni-validator",
+    "build:trinera": "ng build --configuration production-trinera && cd dist && rm -f komplexni-validator-web-frontend-trinera.zip && zip -qr komplexni-validator-web-frontend-trinera.zip komplexni-validator",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
