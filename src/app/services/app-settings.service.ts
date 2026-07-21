@@ -20,6 +20,9 @@ export class AppSettingsService {
   // adminApiBaseUrl = this.coreBaseUrl + '/api/admin/v7.0';
 
   //adminApiBaseUrl = 'http://localhost:8080/validator-api/api'
-  adminApiBaseUrl = 'http://localhost:8080'
+  //adminApiBaseUrl = 'http://localhost:8080'
+  //adminApiBaseUrl = 'http://localhost:8181'
   //adminApiBaseUrl = 'https://api.kv.testest.eu'
+  //adminApiBaseUrl = 'https://api.validator.nkp.cz';
+  adminApiBaseUrl = 'https://api.validator.trinera.cloud';
 }

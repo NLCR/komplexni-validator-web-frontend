@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { CanActivate, Router, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
 import { Observable, map, tap } from 'rxjs';
 import { UserService } from './user.service';
@@ -14,7 +14,7 @@ export class AuthGuardService implements CanActivate {
     private userService: UserService
   ) { }
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     //console.log('AuthGuardService: canActivate()');
     //console.log(route);
     const path = route.routeConfig?.path;
@@ -25,11 +25,13 @@ export class AuthGuardService implements CanActivate {
       return true;
     }
 
+    let allowed: boolean;
     if (this.userService.isLoggedIn()) {
-      return path == 'about' || path == 'user' || path == 'validations' || path == 'validations/new' || path == 'validations/:id';
+      allowed = path == 'about' || path == 'user' || path == 'validations/xml' || path == 'validations/package' || path == 'validations/package/new' || path == 'validations/package/:id';
     } else {
-      return path == 'about';
+      allowed = path == 'about';
     }
+    return allowed ? true : this.router.parseUrl('/about');
 
     // return this.socialAuthService.authState.pipe(
     //   map((socialUser: SocialUser) => !!socialUser),

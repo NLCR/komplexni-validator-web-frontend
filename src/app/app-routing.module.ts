@@ -12,7 +12,7 @@ import { ValidationXmlComponent } from './validations/validation-xml/validation-
 
 const routes: Routes = [
   { path: '', redirectTo: '/about' , pathMatch: 'full'},
-  { path: 'user', component: UserComponent },
+  { path: 'user', component: UserComponent, canActivate: [AuthGuardService] },
   { path: 'about', component: AboutComponent, canActivate: [AuthGuardService] },
   { path: 'validations/xml', component: ValidationXmlComponent, canActivate: [AuthGuardService] },
   { path: 'validations/package', component: ValidationsComponent, canActivate: [AuthGuardService] },
