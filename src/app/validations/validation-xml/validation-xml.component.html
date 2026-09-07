@@ -13,10 +13,7 @@
                     <mat-form-field>
                         <mat-label>Typ balíčku</mat-label>
                         <mat-select (selectionChange)="onPartialDmfTypeSelected($event)" [disabled]="waitingForBackend">
-                            <mat-option value="mon">Monografie</mat-option>
-                            <mat-option value="per">Periodikum</mat-option>
-                            <mat-option value="adf">Zvuk-fonováleček</mat-option>
-                            <mat-option value="adg">Zvuk-gramodeska</mat-option>
+                            <mat-option *ngFor="let type of dmfTypes" value="{{type.code}}">{{type.label}}</mat-option>
                         </mat-select>
                     </mat-form-field>
 

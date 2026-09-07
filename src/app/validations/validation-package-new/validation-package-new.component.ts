@@ -3,6 +3,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
+import { DMF_TYPES, dmfVersionsOf } from 'src/app/dmf-catalog';
 
 @Component({
   selector: 'app-new-validation',
@@ -23,10 +24,7 @@ export class ValidationPackageNewComponent implements OnInit {
   dmfPreferedVersion: string | undefined = undefined;
   dmfForcedVersion: string | undefined = undefined;
 
-  dmfMonVersions = ['monograph_1.0', 'monograph_1.2', 'monograph_1.3', 'monograph_1.3.1', 'monograph_1.3.2', 'monograph_1.4', 'monograph_2.0', 'monograph_2.1'];
-  dmfPerVersions = ['periodical_1.4', 'periodical_1.6', 'periodical_1.7', 'periodical_1.7.1', 'periodical_1.8', 'periodical_1.9', 'periodical_2.0'];
-  dmfAudioFonoVersions = ['audio_fono_0.3'];
-  dmfAudioGramVersions = ['audio_gram_0.3', 'audio_gram_0.4', 'audio_gram_0.5'];
+  dmfTypes = DMF_TYPES;
 
   myValidationsActive = 0;
   myValidationsInactive = 0;
@@ -150,17 +148,7 @@ export class ValidationPackageNewComponent implements OnInit {
   }
 
   getAvailableDmfVersions() {
-    switch (this.dmfType) {
-      case 'mon':
-        return this.dmfMonVersions;
-      case 'per':
-        return this.dmfPerVersions;
-      case 'adf':
-        return this.dmfAudioFonoVersions;
-      case 'adg':
-        return this.dmfAudioGramVersions;
-      default: return [];
-    }
+    return dmfVersionsOf(this.dmfType);
   }
 
   processCounters(counters: any) {
