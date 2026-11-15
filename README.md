@@ -1,6 +1,6 @@
 # Komplexní validátor – webový frontend
 
-Webové rozhraní nad [Komplexním validátorem](https://github.com/NLCR/komplexni-validator) — nástrojem pro validaci balíčků, které jsou výsledkem digitalizace knihovních fondů podle [standardů DMF](https://standardy.ndk.cz/ndk/standardy-digitalizace/metadata).
+Webové rozhraní nad [Komplexním validátorem](https://github.com/NLCR/komplexni-validator) – nástrojem pro validaci balíčků, které jsou výsledkem digitalizace knihovních fondů, a balíčků elektronických publikací podle [standardů DMF](https://standardy.ndk.cz/ndk/standardy-digitalizace/metadata).
 
 Frontend komunikuje s backendem složeným z mikroslužeb: [komplexni-validator-web-backend](https://github.com/NLCR/komplexni-validator-web-backend).
 
@@ -41,6 +41,18 @@ URL backendu (`adminApiBaseUrl`) se nastavuje přes Angular environments v `src/
 | `environment.trinera.ts` | `production-trinera` | `https://api.validator.trinera.cloud` |
 
 Aplikace hodnoty čte přes `AppSettingsService` (`src/app/services/app-settings.service.ts`).
+
+## Katalog typů dokumentů a verzí DMF
+
+Výběr typu balíčku, verze DMF a profilu metadat (validace balíčku i validace XML) čte `src/app/dmf-catalog.ts`. Soubor se neupravuje ručně, generuje se z konfigurace validátoru (adresář `validatorConfig` s podadresářem `fDMF`):
+
+```bash
+node tools/generate-dmf-catalog.mjs ../komplexni-validator/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig
+```
+
+- Typy: monografie (`mon`), periodika (`per`), e-monografie (`emo`), e-periodika (`epe`), skládaná e-periodika (`sep`), datové disky (`dad`), jednotky fondu (`fdu`) a zvukové dokumenty (`adg`, `adf`, `adi`, `adn`). Zkratka je zároveň zkratkou v CLI parametrech validátoru `--preferred-dmf-<typ>-version` / `--forced-dmf-<typ>-version`, backend ji předává bez kontroly. Nový typ se doplní do `DMF_TYPE_DEFS` v generátoru, adresář fDMF s neznámou předponou generátor odmítne.
+- Verze jsou názvy adresářů `fDMF/<typ>_<verze>`, profily metadat soubory `biblioProfiles/{mods,dc}/<název>_{aacr2,rda}.xml` a `techProfiles/<název>.xml`.
+- Do hlavičky katalogu se zapíše zdroj (repozitář, větev a commit validátoru) a datum. Katalog musí odpovídat config dir nasazenému na backendu, typy e-publikací (`emo`, `epe`, `sep`) vyžadují validátor 3.0 a backend, který předává `--disable-verapdf --disable-epubcheck` (nasazují se společně).
 
 ## Vývoj
 

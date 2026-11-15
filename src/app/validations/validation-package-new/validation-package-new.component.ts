@@ -3,7 +3,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
-import { DMF_TYPES, dmfVersionsOf } from 'src/app/dmf-catalog';
+import { DMF_TYPES, dmfVersionNumber, dmfVersionsOf } from 'src/app/dmf-catalog';
 
 @Component({
   selector: 'app-new-validation',
@@ -67,10 +67,10 @@ export class ValidationPackageNewComponent implements OnInit {
         newFormData.append("dmf-type", this.dmfType!)
       }
       if (this.dmfPreferedVersion) {
-        newFormData.append("preferred-dmf-version", this.dmfPreferedVersion!.split('_')[1]);
+        newFormData.append("preferred-dmf-version", dmfVersionNumber(this.dmfPreferedVersion!));
       }
       if (this.dmfForcedVersion) {
-        newFormData.append("forced-dmf-version", this.dmfForcedVersion!.split('_')[1]);
+        newFormData.append("forced-dmf-version", dmfVersionNumber(this.dmfForcedVersion!));
       }
       this.waitingForBackend = true;
       this.backend.createValidation(newFormData).subscribe(response => {
