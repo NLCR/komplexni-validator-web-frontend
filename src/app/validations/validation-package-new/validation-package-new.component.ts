@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
-import { DMF_TYPES, dmfVersionNumber, dmfVersionsOf } from 'src/app/dmf-catalog';
+import { dmfTypeGroups, dmfVersionLabel, dmfVersionNumber, dmfVersionsOf } from 'src/app/dmf-catalog';
 
 @Component({
   selector: 'app-new-validation',
@@ -24,7 +24,9 @@ export class ValidationPackageNewComponent implements OnInit {
   dmfPreferedVersion: string | undefined = undefined;
   dmfForcedVersion: string | undefined = undefined;
 
-  dmfTypes = DMF_TYPES;
+  dmfTypeGroups = dmfTypeGroups();
+
+  @ViewChild('fileUpload') fileInput?: ElementRef<HTMLInputElement>;
 
   myValidationsActive = 0;
   myValidationsInactive = 0;
@@ -97,6 +99,9 @@ export class ValidationPackageNewComponent implements OnInit {
 
   cleanForm() {
     this.fileSelected = undefined;
+    if (this.fileInput) {
+      this.fileInput.nativeElement.value = ''; // jinak by znovu vybraný stejný soubor nevyvolal událost change
+    }
     this.note = '';
     this.dmfType = undefined;
     this.dmfPreferedVersion = undefined;
@@ -146,6 +151,10 @@ export class ValidationPackageNewComponent implements OnInit {
     console.log(this.dmfType);
     console.log(this.dmfForcedVersion);
     console.log(this.dmfPreferedVersion);
+  }
+
+  versionLabel(version: string) {
+    return dmfVersionLabel(this.dmfType, version);
   }
 
   getAvailableDmfVersions() {

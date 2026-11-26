@@ -10,39 +10,48 @@
             <div class="app-page-validation-package-new-form">
                 <form (ngSubmit)="schedule()">
 
-                    <mat-form-field>
-                        <mat-label>Typ balíčku</mat-label>
-                        <mat-select (selectionChange)="onDmfTypeSelected($event)"
-                            [disabled]="waitingForBackend || userQuotasReached">
+                    <mat-form-field class="app-field-wide">
+                        <mat-label>Typ balíčku (nepovinné)</mat-label>
+                        <mat-select [value]="dmfType" (selectionChange)="onDmfTypeSelected($event)"
+                            [disabled]="waitingForBackend || userQuotasReached" panelClass="app-select-panel-tall">
                             <mat-option>Neurčeno</mat-option>
-                            <mat-option *ngFor="let type of dmfTypes" value="{{type.code}}">{{type.label}}</mat-option>
+                            <mat-optgroup *ngFor="let group of dmfTypeGroups" [label]="group.label">
+                                <mat-option *ngFor="let type of group.types" [value]="type.code">{{type.label}}</mat-option>
+                            </mat-optgroup>
                         </mat-select>
+                        <mat-hint>Typ se uplatní jen spolu s verzí níže. Bez verze ho validátor ignoruje a typ
+                            určí podle balíčku.</mat-hint>
                     </mat-form-field>
 
                     <br>
 
-                    <mat-form-field>
+                    <mat-form-field class="app-field-wide">
                         <mat-label>Vynucená verze DMF</mat-label>
-                        <mat-select (selectionChange)="onDmfForcedVersionSelected($event)"
+                        <mat-select [value]="dmfForcedVersion" (selectionChange)="onDmfForcedVersionSelected($event)"
                             [disabled]="!dmfType || waitingForBackend || userQuotasReached">
                             <mat-option>Neurčeno</mat-option>
-                            <mat-option *ngFor="let version of getAvailableDmfVersions()" value="{{version}}">
-                                {{version}}
+                            <mat-option *ngFor="let version of getAvailableDmfVersions()" [value]="version">
+                                {{versionLabel(version)}}
                             </mat-option>
                         </mat-select>
+                        <mat-hint>Přebije verzi uvedenou v balíčku. Platí jen pro balíček zvoleného typu, u balíčku
+                            jiného typu se ignoruje.</mat-hint>
                     </mat-form-field>
 
                     <br>
 
-                    <mat-form-field>
+                    <mat-form-field class="app-field-wide">
                         <mat-label>Preferovaná verze DMF</mat-label>
-                        <mat-select (selectionChange)="onDmfPreferredVersionSelected($event)"
+                        <mat-select [value]="dmfPreferedVersion"
+                            (selectionChange)="onDmfPreferredVersionSelected($event)"
                             [disabled]="!dmfType || dmfForcedVersion || waitingForBackend || userQuotasReached">
                             <mat-option>Neurčeno</mat-option>
-                            <mat-option *ngFor="let version of getAvailableDmfVersions()" value="{{version}}">
-                                {{version}}
+                            <mat-option *ngFor="let version of getAvailableDmfVersions()" [value]="version">
+                                {{versionLabel(version)}}
                             </mat-option>
                         </mat-select>
+                        <mat-hint>Použije se jen tehdy, když balíček verzi neuvádí. Platí jen pro balíček zvoleného
+                            typu.</mat-hint>
                     </mat-form-field>
 
                     <br>
