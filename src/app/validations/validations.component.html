@@ -15,7 +15,7 @@
         <ng-container matColumnDef="state">
             <th mat-header-cell *matHeaderCellDef>Stav</th>
             <td mat-cell *matCellDef="let element">
-                <span class="app-state-chip" [ngClass]="stateClass(element.state)">{{element.state}}</span>
+                <span class="app-state-chip" [ngClass]="stateClass(element.state)">{{stateLabel(element.state)}}</span>
             </td>
         </ng-container>
 

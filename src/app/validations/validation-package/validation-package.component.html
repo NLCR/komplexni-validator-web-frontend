@@ -7,7 +7,7 @@
             <mat-card-content>
                 <div *ngIf="validation['id']">id: {{validation['id']}}</div>
                 <div *ngIf="validation['ownerId']">vlastník: {{validation['ownerId']}}</div>
-                <div *ngIf="validation['state']">stav: <b>{{validation['state']}}</b></div>
+                <div *ngIf="validation['state']">stav: <span class="app-state-chip" [ngClass]="stateClass(validation['state'])">{{stateLabel(validation['state'])}}</span></div>
                 <div *ngIf="validation['packageName']">jméno balíčku: {{validation['packageName']}}</div>
                 <div *ngIf="validation['packageSizeMB']">velikost balíčku: {{validation['packageSizeMB']}} MB</div>
                 <div *ngIf="validation['note']">poznámka: {{validation['note']}}</div>

@@ -2,6 +2,7 @@ import { Component, Injectable, OnDestroy, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BackendService } from '../services/backend.service';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
+import { validationStateClass, validationStateLabel } from '../validation-state';
 import { EMPTY, Subject, Subscription, catchError, interval, startWith, switchMap } from 'rxjs';
 
 @Injectable()
@@ -90,26 +91,8 @@ export class ValidationsComponent implements OnInit, OnDestroy {
     this.validationsInTable = this.extractSubarray(result, this.paginatorPageIndex, this.paginatorPageSize);
   }
 
-  stateClass(state: string): string {
-    switch (state) {
-      case 'FINISHED':
-        return 'app-state-success';
-      case 'ERROR':
-        return 'app-state-error';
-      case 'CANCELED':
-        return 'app-state-canceled';
-      case 'EXTRACTING':
-      case 'EXECUTING':
-        return 'app-state-running';
-      case 'READY_FOR_EXTRACTION':
-      case 'TO_BE_EXTRACTED':
-      case 'READY_FOR_EXECUTION':
-      case 'TO_BE_EXECUTED':
-        return 'app-state-waiting';
-      default: //archivace, mazani
-        return 'app-state-other';
-    }
-  }
+  stateClass = validationStateClass;
+  stateLabel = validationStateLabel;
 
   reloadValidations() {
     this.loadValidations();

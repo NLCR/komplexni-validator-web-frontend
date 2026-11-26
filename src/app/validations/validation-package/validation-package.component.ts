@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AppSettingsService } from 'src/app/services/app-settings.service';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
+import { validationStateClass, validationStateLabel } from 'src/app/validation-state';
 
 @Component({
   selector: 'app-validation',
@@ -14,6 +15,9 @@ export class ValidationPackageComponent implements OnInit {
 
   id = "";
   validation = undefined;
+
+  stateClass = validationStateClass;
+  stateLabel = validationStateLabel;
 
   extractionLogExists = false;
   clamavLogExists = false;
