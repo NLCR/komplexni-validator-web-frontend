@@ -19,7 +19,7 @@
                 <mat-card-title>Parametry validace</mat-card-title>
             </mat-card-header>
             <mat-card-content>
-                <div *ngIf="validation['dmfType']">typ DMF: {{validation['dmfType']}}</div>
+                <div *ngIf="validation['dmfType']">zvolený typ: {{typeLabel(validation['dmfType'])}}</div>
                 <div *ngIf="validation['forcedDmfVersion']">vynucená verze DMF: {{validation['forcedDmfVersion']}}</div>
                 <div *ngIf="validation['preferredDmfVersion']">preferovaná verze DMF:
                     {{validation['preferredDmfVersion']}}

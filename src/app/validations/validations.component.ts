@@ -2,6 +2,7 @@ import { Component, Injectable, OnDestroy, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BackendService } from '../services/backend.service';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
+import { dmfTypeLabel } from '../dmf-catalog';
 import { validationStateClass, validationStateLabel } from '../validation-state';
 import { EMPTY, Subject, Subscription, catchError, interval, startWith, switchMap } from 'rxjs';
 
@@ -93,6 +94,7 @@ export class ValidationsComponent implements OnInit, OnDestroy {
 
   stateClass = validationStateClass;
   stateLabel = validationStateLabel;
+  typeLabel = dmfTypeLabel;
 
   reloadValidations() {
     this.loadValidations();

@@ -12,8 +12,11 @@
 
                     <mat-form-field>
                         <mat-label>Typ balíčku</mat-label>
-                        <mat-select (selectionChange)="onPartialDmfTypeSelected($event)" [disabled]="waitingForBackend">
-                            <mat-option *ngFor="let type of dmfTypes" value="{{type.code}}">{{type.label}}</mat-option>
+                        <mat-select (selectionChange)="onPartialDmfTypeSelected($event)" [disabled]="waitingForBackend"
+                            panelClass="app-select-panel-tall">
+                            <mat-optgroup *ngFor="let group of dmfTypeGroups" [label]="group.label">
+                                <mat-option *ngFor="let type of group.types" [value]="type.code">{{type.label}}</mat-option>
+                            </mat-optgroup>
                         </mat-select>
                     </mat-form-field>
 
@@ -23,8 +26,8 @@
                         <mat-label>Verze DMF</mat-label>
                         <mat-select (selectionChange)="onPartialDmfVersionSelected($event)"
                             [disabled]="!dmfPartialType || waitingForBackend">
-                            <mat-option *ngFor="let version of getAvailableDmfPartialVersions()" value="{{version}}">
-                                {{version}}
+                            <mat-option *ngFor="let version of getAvailableDmfPartialVersions()" [value]="version">
+                                {{versionLabel(version)}}
                             </mat-option>
                         </mat-select>
                     </mat-form-field>

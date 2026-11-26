@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AppSettingsService } from 'src/app/services/app-settings.service';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
+import { dmfTypeLabel } from 'src/app/dmf-catalog';
 import { validationStateClass, validationStateLabel } from 'src/app/validation-state';
 
 @Component({
@@ -18,6 +19,7 @@ export class ValidationPackageComponent implements OnInit {
 
   stateClass = validationStateClass;
   stateLabel = validationStateLabel;
+  typeLabel = dmfTypeLabel;
 
   extractionLogExists = false;
   clamavLogExists = false;

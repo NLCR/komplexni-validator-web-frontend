@@ -3,7 +3,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
-import { DMF_TYPES, dmfVersionsOf, dmfProfileIdsOf } from 'src/app/dmf-catalog';
+import { dmfTypeGroups, dmfVersionLabel, dmfVersionsOf, dmfProfileIdsOf } from 'src/app/dmf-catalog';
 
 @Component({
   selector: 'app-validation-xml',
@@ -20,7 +20,7 @@ export class ValidationXmlComponent {
 
   fileSelected: File | undefined;
 
-  dmfTypes = DMF_TYPES;
+  dmfTypeGroups = dmfTypeGroups();
 
   dmfPartialType: string | undefined = undefined
   dmfPartialVersion: string | undefined = undefined;
@@ -97,6 +97,11 @@ export class ValidationXmlComponent {
   onPartialDmfVersionSelected(event: any) {
     this.dmfPartialVersion = event.value;
     this.dmfPartialProfileType = undefined;
+  }
+
+  // jen číslo verze; hodnota volby zůstává název adresáře fDMF, ze kterého se skládá id profilu
+  versionLabel(version: string) {
+    return dmfVersionLabel(this.dmfPartialType, version, false);
   }
 
   //TODO: remove

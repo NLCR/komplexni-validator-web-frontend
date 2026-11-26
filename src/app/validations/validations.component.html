@@ -50,8 +50,8 @@
         </ng-container>
 
         <ng-container matColumnDef="dmfType">
-            <th mat-header-cell *matHeaderCellDef>Typ DMF</th>
-            <td mat-cell *matCellDef="let element">{{element.dmfType}} </td>
+            <th mat-header-cell *matHeaderCellDef>Zvolený typ</th>
+            <td mat-cell *matCellDef="let element">{{element.dmfType ? typeLabel(element.dmfType) : '–'}}</td>
         </ng-container>
 
         <ng-container matColumnDef="note">
