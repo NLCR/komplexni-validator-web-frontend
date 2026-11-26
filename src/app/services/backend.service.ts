@@ -55,27 +55,6 @@ export class BackendService {
     return this.http.delete(this.baseUrl + path, options);
   }
 
-  test(): Observable<any> {
-    const options = { headers: new HttpHeaders({ 'Authorization': 'Basic blabla' }) };
-
-    // return this.get(`/kstats_1/_search`, {
-    //   //'model': model
-    // }).pipe(
-    //   //delay(1500),
-    //   tap(response => {
-    //     //console.log(response)
-    //   })
-    // );
-
-    return this.post(`/kstats_1/_search`, { something: "value" }, options)
-      .pipe(
-        //delay(500),
-        tap(response => {
-          //console.log(response)
-        })
-      );
-  }
-
   getQuotas(): Observable<any> {
     return this.get(`/kv-quota-service/api/quotas`, {
       //'model': model
@@ -211,16 +190,6 @@ export class BackendService {
     );
   }
 
-  uploadPackage(ownerId: string, note: string): Observable<any> {
-    return this.post(`/kv-upload-service/api/uploads`, { ownerId: ownerId, note: note })
-      .pipe(
-        //delay(500),
-        tap(response => {
-          //console.log(response)
-        })
-      );
-  }
-
   checkExtractionLogExists(validationId: string): Observable<any> {
     return this.head(`/kv-result-service/api/results/${validationId}/extraction-log`);
   }
@@ -238,11 +207,11 @@ export class BackendService {
   }
 
   checkExecutionLogExists(validationId: string): Observable<any> {
-    return this.head(`/kv-result-service/api/results/${validationId}/extraction-log`);
+    return this.head(`/kv-result-service/api/results/${validationId}/execution-log`);
   }
 
   getExecutionLogUrl(validationId: string) {
-    return this.baseUrl + `/kv-result-service/api/results/${validationId}/extraction-log`;
+    return this.baseUrl + `/kv-result-service/api/results/${validationId}/execution-log`;
   }
 
   checkValidationLogTxtExists(validationId: string): Observable<any> {

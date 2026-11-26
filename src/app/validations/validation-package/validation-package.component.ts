@@ -41,11 +41,13 @@ export class ValidationPackageComponent implements OnInit {
       this.validation = result;
       //console.log(result);
     })
-    this.backend.checkExtractionLogExists(id).subscribe(() => this.extractionLogExists = true);
-    this.backend.checkClamavLogExists(id).subscribe(() => this.clamavLogExists = true);
-    this.backend.checkExecutionLogExists(id).subscribe(() => this.executionLogExists = true);
-    this.backend.checkValidationLogTxtExists(id).subscribe(() => this.validationLogTxtExists = true);
-    this.backend.checkValidationLogXmlExists(id).subscribe(() => this.validationLogXmlExists = true);
+    // log, který neexistuje, není chyba: HEAD vrátí 404 a tlačítko se prostě nenabídne
+    const none = () => { };
+    this.backend.checkExtractionLogExists(id).subscribe({ next: () => this.extractionLogExists = true, error: none });
+    this.backend.checkClamavLogExists(id).subscribe({ next: () => this.clamavLogExists = true, error: none });
+    this.backend.checkExecutionLogExists(id).subscribe({ next: () => this.executionLogExists = true, error: none });
+    this.backend.checkValidationLogTxtExists(id).subscribe({ next: () => this.validationLogTxtExists = true, error: none });
+    this.backend.checkValidationLogXmlExists(id).subscribe({ next: () => this.validationLogXmlExists = true, error: none });
   }
 
   extractionLogAvailable() {
@@ -83,7 +85,7 @@ export class ValidationPackageComponent implements OnInit {
   }
 
   executionLogAvailable() {
-    if (!this.validation || this.executionLogExists) return false;
+    if (!this.validation || !this.executionLogExists) return false;
     switch (this.validation['state']) {
       case 'FINISHED':
       case 'ERROR': //nekdy muze byt prazdny, pokud error nastal treba pri rozbalovani
@@ -134,6 +136,21 @@ export class ValidationPackageComponent implements OnInit {
       const link = document.createElement('a');
       link.href = downloadUrl;
       link.download = `extraction_${packageName}_${validationId}_log.txt`
+      link.click();
+      URL.revokeObjectURL(downloadUrl);
+    });
+  }
+
+  downloadExecutionLogTxt() {
+    const packageName = this.validation!['packageName'];
+    const validationId = this.validation!['id'];
+    const url = this.backend.getExecutionLogUrl(validationId)
+    this.downloadFile(url).subscribe((response: Blob) => {
+      const blob = new Blob([response], { type: 'text/plain' });
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = `execution_${packageName}_${validationId}_log.txt`
       link.click();
       URL.revokeObjectURL(downloadUrl);
     });

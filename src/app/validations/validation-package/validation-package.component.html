@@ -63,6 +63,11 @@
                     <mat-icon>download</mat-icon>
                     stáhnout log extrakce</button>
             </div>
+            <div *ngIf="executionLogAvailable()" class="app-page-validation-package-button-container">
+                <button mat-stroked-button color="primary" (click)="downloadExecutionLogTxt()">
+                    <mat-icon>download</mat-icon>
+                    stáhnout log provedení</button>
+            </div>
             <div *ngIf="clamavLogAvailable()" class="app-page-validation-package-button-container">
                 <button mat-stroked-button color="primary" (click)="downloadClamavLogTxt()">
                     <mat-icon>download</mat-icon>
