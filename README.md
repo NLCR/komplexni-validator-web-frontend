@@ -23,6 +23,10 @@ Frontend komunikuje s backendem složeným z mikroslužeb: [komplexni-validator-
 
 Přístup na routy hlídá `AuthGuardService` (`src/app/services/auth-guard.service.ts`); při odepření přístupu přesměruje na `/about`.
 
+## Rozdíl oproti desktopové aplikaci a CLI
+
+Backend spouští validátor s vypnutými externími nástroji (ImageMagick, JHOVE, Jpylyzer, Kakadu, MP3val, shntool, Checkmate, veraPDF, EPUBCheck, viz `ExecutionJob` v backendu). Web proto neověřuje obsah obrazových a zvukových souborů, PDF a EPUB a jeho výsledek se může lišit od desktopové aplikace nebo CLI se zapnutými nástroji. Uživatel se to dozví na stránce O aplikaci (odkaz v liště) a v textu nad formulářem nové validace; texty je třeba upravit, pokud se na serveru nástroje zapnou.
+
 ## Autentizace
 
 1. Uživatel se přihlásí Google účtem (tlačítko na stránce `/about`).

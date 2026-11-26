@@ -7,6 +7,12 @@
         </mat-card-header>
         <mat-card-content>
 
+            <div class="app-page-validation-package-new-note">
+                Webový validátor nespouští externí nástroje (kontrola obrazových a zvukových souborů, PDF a EPUB),
+                proto se jeho výsledek může lišit od desktopové aplikace a příkazového řádku.
+                <a routerLink="/about">Více na stránce O aplikaci.</a>
+            </div>
+
             <div class="app-page-validation-package-new-form">
                 <form (ngSubmit)="schedule()">
 
