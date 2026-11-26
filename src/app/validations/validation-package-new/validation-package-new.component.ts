@@ -77,7 +77,7 @@ export class ValidationPackageNewComponent implements OnInit {
         this.waitingForBackend = false;
         this.cleanForm();
         const validationId = response['validation-id'];
-        this.snackBar.open("Balíček byl nahrán a nova validace naplánována", "Zobrazit", { duration: 15000 }).onAction().subscribe(() => {
+        this.snackBar.open("Balíček byl nahrán a nová validace naplánována", "Zobrazit", { duration: 15000 }).onAction().subscribe(() => {
           this.router.navigate(['validations', 'package', validationId]);
         });
       }, error => {

@@ -17,7 +17,7 @@ export class MyCustomPaginatorIntl implements MatPaginatorIntl {
   // You can set labels to an arbitrary string too, or dynamically compute
   // it through other third-party internationalization libraries.
   nextPageLabel = 'Další stránka';
-  previousPageLabel = 'Predchozí stránka';
+  previousPageLabel = 'Předchozí stránka';
 
   getRangeLabel(page: number, pageSize: number, length: number): string {
     if (length === 0) {
