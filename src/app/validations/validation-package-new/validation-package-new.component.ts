@@ -28,7 +28,8 @@ export class ValidationPackageNewComponent implements OnInit {
 
   myValidationsActive = 0;
   myValidationsInactive = 0;
-  myValidationsDeleted = 0;
+  myMaxActive = 0;
+  myMaxInactive = 0;
 
   userQuotasReached = false;
   userUnverifiedMaxActiveJobs = 0;
@@ -158,13 +159,14 @@ export class ValidationPackageNewComponent implements OnInit {
 
     //console.log(this.myValidationsActive);
     //console.log(this.myValidationsInactive);
-    //console.log(this.myValidationsDeleted);
 
     if (this.userService.isAdmin()) {
       this.iAmAdmin = true;
       //nothing, can run as many quotas as possible
     } else if (this.userService.isVerified()) {
       this.iAmVerified = true;
+      this.myMaxActive = this.userVerifiedMaxActiveJobs;
+      this.myMaxInactive = this.userVerifiedMaxInactiveJobs;
       if (this.myValidationsActive >= this.userVerifiedMaxActiveJobs) {
         this.userQuotasReached = true;
       }
@@ -172,6 +174,8 @@ export class ValidationPackageNewComponent implements OnInit {
         this.userQuotasReached = true;
       }
     } else {
+      this.myMaxActive = this.userUnverifiedMaxActiveJobs;
+      this.myMaxInactive = this.userUnverifiedMaxInactiveJobs;
       if (this.myValidationsActive >= this.userUnverifiedMaxActiveJobs) {
         this.userQuotasReached = true;
       }
