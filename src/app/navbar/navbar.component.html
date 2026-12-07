@@ -26,8 +26,8 @@
       <a routerLink="/about" routerLinkActive="active" mat-button class="app-navbar-item-a">O aplikaci</a>
     </div>
     <div class="profile-image-container" *ngIf="isLoggedIn()">
-      <a routerLink="/user" routerLinkActive="active" mat-button class="app-navbar-item-a">
-        <img *ngIf="isThumbnailAvailable()" src="{{getThumbnail()}}" class="app-navbar-avatar"
+      <a routerLink="/user" routerLinkActive="active" mat-button class="app-navbar-item-a" aria-label="Profil uživatele" title="Profil uživatele">
+        <img *ngIf="isThumbnailAvailable()" src="{{getThumbnail()}}" alt="" class="app-navbar-avatar"
           referrerpolicy="no-referrer">
       </a>
     </div>

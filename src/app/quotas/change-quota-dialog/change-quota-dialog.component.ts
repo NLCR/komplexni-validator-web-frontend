@@ -71,7 +71,7 @@ export class ChangeQuotaDialogComponent {
       case 'timeToArchiveValidationH':
         return 'Jakmile uběhne tato doba od ukončení Validace (stavy FINISHED, ERROR, CANCELED) bude spuštěn proces archivace této Validace, za předpokladu volného slotu pro nový proces ARCHIVACE.';
       case 'timeToDeleteValidationH':
-        return 'Jakmile uběhne tato doba od dokončení archivace Validace, bude spuštěn proces archivace této Validace, za předpokladu volného slotu pro nový proces MAZÁNÍ.';
+        return 'Jakmile uběhne tato doba od dokončení archivace Validace, bude spuštěn proces mazání této Validace, za předpokladu volného slotu pro nový proces MAZÁNÍ.';
       case 'maxParallelJobs':
         return 'Nový proces bude spouštěn, pokud počet aktuálně běžících procesů je menší než hodnota tohoto parametru. Neboli je volný slot pro nový proces.'
       case 'maxParallelValidationJobs':
@@ -84,13 +84,13 @@ export class ChangeQuotaDialogComponent {
         return 'Nový proces ARCHIVACE bude spouštěn, pokud počet aktuálně běžících procesů typu ARCHIVACE je menší než hodnota tohoto parametru. A zároveň je volný slot pro nový proces.'
 
       case 'userUnverifiedMaxActiveJobs':
-        return 'Pokud má uživatel více než tento počet aktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za aktivní je Validace považována od nahrání až do doby, kdy je dokončena (stavy FINISHED, ERROR, CANCELED). Platí pro neověřené uživatele.'
+        return 'Pokud má uživatel tento nebo vyšší počet aktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za aktivní je Validace považována od nahrání až do doby, kdy je dokončena (stavy FINISHED, ERROR, CANCELED). Platí pro neověřené uživatele.'
       case 'userUnverifiedMaxInactiveJobs':
-        return 'Pokud má uživatel více než tento počet neaktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za neaktivní je Validace považována od dokončení do smazání. Platí pro neověřené uživatele.'
+        return 'Pokud má uživatel tento nebo vyšší počet neaktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za neaktivní je Validace považována od dokončení do smazání. Platí pro neověřené uživatele.'
       case 'userVerifiedMaxActiveJobs':
-        return 'Pokud má uživatel více než tento počet aktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za aktivní je Validace považována od nahrání až do doby, kdy je dokončena (stavy FINISHED, ERROR, CANCELED). Platí pro ověřené uživatele.'
+        return 'Pokud má uživatel tento nebo vyšší počet aktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za aktivní je Validace považována od nahrání až do doby, kdy je dokončena (stavy FINISHED, ERROR, CANCELED). Platí pro ověřené uživatele.'
       case 'userVerifiedMaxInactiveJobs':
-        return 'Pokud má uživatel více než tento počet neaktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za neaktivní je Validace považována od dokončení do smazání. Platí pro ověřené uživatele.'
+        return 'Pokud má uživatel tento nebo vyšší počet neaktivních procesů Validace, nebude mu umožněno nahrát další balíček k validaci. Za neaktivní je Validace považována od dokončení do smazání. Platí pro ověřené uživatele.'
 
       default:
         return quotaId;
