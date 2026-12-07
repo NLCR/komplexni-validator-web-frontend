@@ -7,8 +7,22 @@
     height: 100%;
 }
 
+/* Na úzkém okně (telefon) se posouvá vodorovně jen tabulka, ne celá stránka */
+.app-table-scroll {
+    overflow-x: auto;
+}
+
 table {
     width: 100%;
+    min-width: 1100px;
+}
+
+/* Id se zalamuje do více řádků; tlačítko s pevnou výškou 36 px by text nechalo přetéct přes sousední řádky */
+.app-id-button {
+    height: auto;
+    min-height: 36px;
+    padding-top: 4px;
+    padding-bottom: 4px;
 }
 
 .table-cell-note {
