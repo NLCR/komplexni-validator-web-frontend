@@ -49,7 +49,7 @@
                     <input type="file" class="file-input" (change)="onFileSelected($event)" #file2Upload
                         accept="text/xml" [disabled]="waitingForBackend">
                     <div class="file-upload">
-                        <button mat-stroked-button color="primary" class="upload-btn" (click)="file2Upload.click()"
+                        <button type="button" mat-stroked-button color="primary" class="upload-btn" (click)="file2Upload.click()"
                             [disabled]="waitingForBackend">
                             <mat-icon>attach_file</mat-icon>
                             Vybrat metadatový soubor (XML)

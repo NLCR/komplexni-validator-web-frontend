@@ -71,7 +71,7 @@
                     <input type="file" class="file-input" (change)="onFileSelected($event)" #fileUpload
                         accept="application/zip" [disabled]="waitingForBackend">
                     <div class="file-upload">
-                        <button mat-stroked-button color="primary" class="upload-btn" (click)="fileUpload.click()"
+                        <button type="button" mat-stroked-button color="primary" class="upload-btn" (click)="fileUpload.click()"
                             [disabled]="waitingForBackend || userQuotasReached">
                             <mat-icon>attach_file</mat-icon>
                             Vybrat ZIP soubor balíčku
