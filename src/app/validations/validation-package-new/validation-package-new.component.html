@@ -16,7 +16,7 @@
             <div class="app-page-validation-package-new-form">
                 <form (ngSubmit)="schedule()">
 
-                    <mat-form-field class="app-field-wide">
+                    <mat-form-field class="app-field-wide" subscriptSizing="dynamic">
                         <mat-label>Typ balíčku (nepovinné)</mat-label>
                         <mat-select [value]="dmfType" (selectionChange)="onDmfTypeSelected($event)"
                             [disabled]="waitingForBackend || userQuotasReached" panelClass="app-select-panel-tall">
@@ -31,7 +31,7 @@
 
                     <br>
 
-                    <mat-form-field class="app-field-wide">
+                    <mat-form-field class="app-field-wide" subscriptSizing="dynamic">
                         <mat-label>Vynucená verze DMF</mat-label>
                         <mat-select [value]="dmfForcedVersion" (selectionChange)="onDmfForcedVersionSelected($event)"
                             [disabled]="!dmfType || waitingForBackend || userQuotasReached">
@@ -45,7 +45,7 @@
 
                     <br>
 
-                    <mat-form-field class="app-field-wide">
+                    <mat-form-field class="app-field-wide" subscriptSizing="dynamic">
                         <mat-label>Preferovaná verze DMF</mat-label>
                         <mat-select [value]="dmfPreferedVersion"
                             (selectionChange)="onDmfPreferredVersionSelected($event)"

@@ -34,7 +34,8 @@ export class QuotasComponent implements OnInit {
 
   openDialog(enterAnimationDuration: string, exitAnimationDuration: string, quota: any): void {
     const dialogRef = this.dialog.open(ChangeQuotaDialogComponent, {
-      maxWidth: '25vw',
+      width: '360px',
+      maxWidth: '90vw', // dřív 25vw: na telefonu (390 px) dialog jen 97 px široký
       enterAnimationDuration,
       exitAnimationDuration,
       data: {

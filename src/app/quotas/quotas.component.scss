@@ -5,7 +5,9 @@
     display: flex;
     flex-flow: column;
     height: 100%;
-    width: 650px;
+    /* na užším okně (telefon) nejvýš šířka okna, ne pevných 650 px */
+    max-width: 650px;
+    box-sizing: border-box;
 }
 
 table {
