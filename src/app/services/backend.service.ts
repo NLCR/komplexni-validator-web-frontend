@@ -226,6 +226,11 @@ export class BackendService {
     return this.head(`/kv-result-service/api/results/${validationId}/validation-log-xml`);
   }
 
+  // verdikt a počty problémů ze souhrnu protokolu XML; 404, když protokol není (starší validace, chyba validace)
+  getValidationSummary(validationId: string): Observable<any> {
+    return this.get(`/kv-result-service/api/results/${validationId}/summary`);
+  }
+
   getValidationLogXmlUrl(validationId: string) {
     return this.baseUrl + `/kv-result-service/api/results/${validationId}/validation-log-xml`;
   }

@@ -14,6 +14,9 @@ describe('ValidationPackageComponent', () => {
   let params: BehaviorSubject<any>;
   // odpověď backendu pro GET validace podle id; logy: HEAD vrací 200 jen u validace A
   let validations: { [id: string]: () => Observable<any> };
+  // souhrn protokolu podle id; chybí = 404 (protokol není)
+  let summaries: { [id: string]: () => Observable<any> };
+  let summaryCalls: string[];
 
   const A = { id: 'aaaa', ownerId: 'u@x', state: 'FINISHED', packageName: 'balik-a', priority: 2 };
   const httpError = (status: number) => () => throwError(() => ({ status }));
@@ -21,9 +24,12 @@ describe('ValidationPackageComponent', () => {
   beforeEach(async () => {
     params = new BehaviorSubject<any>({ id: 'aaaa' });
     validations = { aaaa: () => of(A) };
+    summaries = {};
+    summaryCalls = [];
     const logCheck = (id: string) => id === 'aaaa' ? of({}) : throwError(() => ({ status: 404 }));
     const backend = {
       getValidation: (id: string) => (validations[id] || httpError(404))(),
+      getValidationSummary: (id: string) => { summaryCalls.push(id); return (summaries[id] || httpError(404))(); },
       checkExtractionLogExists: logCheck,
       checkClamavLogExists: logCheck,
       checkExecutionLogExists: logCheck,
@@ -82,6 +88,66 @@ describe('ValidationPackageComponent', () => {
     expect(component.validation).toBeUndefined();
     expect(component.loadError).toBe('not-found');
     expect(pageText()).not.toContain('balik-g');
+  });
+
+  // souhrn podle skutečného protokolu validace de01bdfa (e-monografie 3.0): INVALID, 9 ERROR, 47 WARNING, 293 INFO
+  it('výsledek: verdikt nevalidní červeně a počty v barvách úrovní', () => {
+    validations['iiii'] = () => of({ id: 'iiii', state: 'FINISHED', packageName: 'emo' });
+    summaries['iiii'] = () => of({ verdict: 'INVALID', problems: { total: 349, ERROR: 9, WARNING: 47, INFO: 293 } });
+    params.next({ id: 'iiii' });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(pageText()).toContain('Výsledek validace Nevalidní 9 chyb 47 varování 293 informací');
+    expect(el.querySelector('.app-verdict')!.classList).toContain('app-verdict-invalid');
+    const badges = Array.from(el.querySelectorAll('.app-count-badge')).map(b => b.className.split(' ').find(c => c.startsWith('app-count-') && c !== 'app-count-badge'));
+    expect(badges).toEqual(['app-count-error', 'app-count-warning', 'app-count-info']);
+  });
+
+  it('výsledek: validní zeleně, nulové počty šedě', () => {
+    validations['jjjj'] = () => of({ id: 'jjjj', state: 'ARCHIVED', packageName: 'ok' });
+    summaries['jjjj'] = () => of({ verdict: 'VALID', problems: { total: 1, ERROR: 0, WARNING: 0, INFO: 1 } });
+    params.next({ id: 'jjjj' });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(pageText()).toContain('Validní 0 chyb 0 varování 1 informace');
+    expect(el.querySelector('.app-verdict')!.classList).toContain('app-verdict-valid');
+    const badges = Array.from(el.querySelectorAll('.app-count-badge')).map(b => b.className.split(' ').find(c => c.startsWith('app-count-') && c !== 'app-count-badge'));
+    expect(badges).toEqual(['app-count-zero', 'app-count-zero', 'app-count-info']);
+  });
+
+  it('výsledek: dokončená validace bez protokolu (404) -> není k dispozici', () => {
+    expect(summaryCalls).toEqual(['aaaa']);
+    expect(pageText()).toContain('Výsledek není k dispozici');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.app-verdict')).toBeNull();
+  });
+
+  it('výsledek: chyba serveru při načtení souhrnu', () => {
+    validations['kkkk'] = () => of({ id: 'kkkk', state: 'FINISHED', packageName: 'x' });
+    summaries['kkkk'] = httpError(500);
+    params.next({ id: 'kkkk' });
+    fixture.detectChanges();
+    expect(pageText()).toContain('Výsledek se nepodařilo načíst ze serveru.');
+  });
+
+  it('výsledek: běžící validace bez karty výsledku a bez požadavku na souhrn', () => {
+    validations['llll'] = () => of({ id: 'llll', state: 'EXECUTING', packageName: 'x' });
+    params.next({ id: 'llll' });
+    fixture.detectChanges();
+    expect(summaryCalls).toEqual(['aaaa']);
+    expect(pageText()).not.toContain('Výsledek validace');
+  });
+
+  it('výsledek: po přechodu na jinou validaci se souhrn předchozí neukazuje', () => {
+    validations['iiii'] = () => of({ id: 'iiii', state: 'FINISHED', packageName: 'emo' });
+    summaries['iiii'] = () => of({ verdict: 'INVALID', problems: { total: 1, ERROR: 1, WARNING: 0, INFO: 0 } });
+    params.next({ id: 'iiii' });
+    fixture.detectChanges();
+    expect(pageText()).toContain('Nevalidní');
+    validations['mmmm'] = () => of({ id: 'mmmm', state: 'FINISHED', packageName: 'jina' });
+    params.next({ id: 'mmmm' });
+    fixture.detectChanges();
+    expect(pageText()).not.toContain('Nevalidní');
+    expect(pageText()).toContain('Výsledek není k dispozici');
   });
 
   it('403: nemáte přístup, vidí ji jen vlastník a správce (bez zmínky o vypršelém přihlášení)', () => {

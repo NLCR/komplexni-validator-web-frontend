@@ -4,6 +4,7 @@ import { BackendService } from '../services/backend.service';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { dmfTypeLabel } from '../dmf-catalog';
 import { validationStateClass, validationStateLabel } from '../validation-state';
+import { ValidationSummary, summaryExpected, verdictClass, verdictLabel } from '../validation-summary';
 import { EMPTY, Subject, Subscription, catchError, interval, startWith, switchMap } from 'rxjs';
 
 @Injectable()
@@ -40,7 +41,11 @@ export class ValidationsComponent implements OnInit, OnDestroy {
 
   static readonly REFRESH_INTERVAL_MS = 10000;
 
-  displayedColumns: string[] = ['id', 'packageName', 'dmfType', 'owner', 'state', 'packageSize', 'priority', 'tsCreated', 'tsEnded', 'note']; //poradi sloupcu v tabulce
+  displayedColumns: string[] = ['id', 'packageName', 'dmfType', 'owner', 'state', 'verdict', 'packageSize', 'priority', 'tsCreated', 'tsEnded', 'note']; //poradi sloupcu v tabulce
+
+  // výsledek (verdikt) dokončených validací na zobrazené stránce: souhrn protokolu se načte jednou pro každou validaci
+  // (výsledek dokončené validace se nemění), null = protokol není (HTTP 404)
+  summaries = new Map<string, ValidationSummary | null | 'loading'>();
 
   validations: [] = [];
   validationsInTable = []
@@ -59,6 +64,7 @@ export class ValidationsComponent implements OnInit, OnDestroy {
     this.paginatorPageIndex = event.pageIndex;
     this.paginatorPageSize = event.pageSize;
     this.validationsInTable = this.extractSubarray(this.validations, event.pageIndex, event.pageSize);
+    this.loadSummariesOfShownRows();
   }
 
   extractSubarray(dataArray: [], pageIndex: number, pageSize: number) {
@@ -99,7 +105,30 @@ export class ValidationsComponent implements OnInit, OnDestroy {
     this.loadError = false;
     this.validations = result;
     this.validationsInTable = this.extractSubarray(result, this.paginatorPageIndex, this.paginatorPageSize);
+    this.loadSummariesOfShownRows();
   }
+
+  private loadSummariesOfShownRows() {
+    for (const validation of this.validationsInTable as any[]) {
+      const id = validation?.id;
+      if (!id || !summaryExpected(validation.state) || this.summaries.has(id)) continue;
+      this.summaries.set(id, 'loading');
+      this.backend.getValidationSummary(id).subscribe({
+        next: summary => this.summaries.set(id, summary),
+        // 404 = protokol není, to se nezmění; jiná chyba (výpadek) se zkusí znovu při dalším obnovení přehledu
+        error: err => err?.status === 404 ? this.summaries.set(id, null) : this.summaries.delete(id),
+      });
+    }
+  }
+
+  // verdikt řádku pro šablonu; undefined = žádný štítek
+  rowVerdict(validation: any): string | undefined {
+    const summary = this.summaries.get(validation?.id);
+    return summary && summary !== 'loading' ? summary.verdict : undefined;
+  }
+
+  verdictLabel = verdictLabel;
+  verdictClass = verdictClass;
 
   stateClass = validationStateClass;
   stateLabel = validationStateLabel;

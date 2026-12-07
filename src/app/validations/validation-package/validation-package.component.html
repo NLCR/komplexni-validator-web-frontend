@@ -26,6 +26,26 @@
             </mat-card-content>
         </mat-card>
         <br>
+        <mat-card class="mat-card" *ngIf="showSummary()">
+            <mat-card-header>
+                <mat-card-title>Výsledek validace</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div *ngIf="summaryState === 'loaded'" class="app-summary">
+                    <span *ngIf="verdictLabel(summary?.verdict)" class="app-verdict"
+                        [ngClass]="verdictClass(summary?.verdict)">{{verdictLabel(summary?.verdict)}}</span>
+                    <ng-container *ngIf="summary?.problems as problems">
+                        <span *ngFor="let level of levels" class="app-count-badge"
+                            [ngClass]="countClass(level, problems[level])">{{countText(level, problems[level])}}</span>
+                    </ng-container>
+                </div>
+                <div *ngIf="summaryState === 'loading'" class="app-summary-note">Načítám výsledek…</div>
+                <div *ngIf="summaryState === 'unavailable'" class="app-summary-note">Výsledek není k dispozici (validace nemá
+                    protokol XML). Podrobnosti mohou být v logu validace.</div>
+                <div *ngIf="summaryState === 'error'" class="app-summary-note">Výsledek se nepodařilo načíst ze serveru.</div>
+            </mat-card-content>
+        </mat-card>
+        <br *ngIf="showSummary()">
         <mat-card class="mat-card">
             <mat-card-header>
                 <mat-card-title>Parametry validace</mat-card-title>

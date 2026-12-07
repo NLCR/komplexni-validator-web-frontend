@@ -27,3 +27,14 @@ mat-card-header {
 .app-page-validation-package-error-link {
     margin-top: 8px;
 }
+
+.app-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-summary-note {
+    color: var(--kv-text-muted);
+}

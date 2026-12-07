@@ -68,6 +68,54 @@ a { color: var(--kv-link); }
   color: var(--kv-text-muted);
 }
 
+/* Výsledek validace (detail i přehled), třídy z app/validation-summary.ts; jako desktop (base.css .verdict, .badge-*) */
+.app-verdict {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.app-verdict-valid {
+  background-color: var(--kv-ok);
+}
+
+.app-verdict-invalid {
+  background-color: var(--kv-error);
+}
+
+.app-count-badge {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.app-count-error {
+  background-color: var(--kv-error-tint);
+  color: var(--kv-error);
+}
+
+.app-count-warning {
+  background-color: var(--kv-warning-tint);
+  color: var(--kv-warning);
+}
+
+.app-count-info {
+  background-color: var(--kv-info-tint);
+  color: var(--kv-info);
+}
+
+.app-count-zero {
+  background-color: var(--kv-table-header);
+  color: var(--kv-text-muted);
+}
+
 /* Rozbalený výběr typu dokumentu: všech 11 typů a nadpisy skupin se vejde bez zkrácení */
 .mdc-menu-surface.app-select-panel-tall.mat-mdc-select-panel,
 .app-select-panel-tall.mat-select-panel {

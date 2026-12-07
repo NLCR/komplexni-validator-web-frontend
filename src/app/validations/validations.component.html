@@ -20,6 +20,15 @@
             </td>
         </ng-container>
 
+        <ng-container matColumnDef="verdict">
+            <th mat-header-cell *matHeaderCellDef>Výsledek</th>
+            <td mat-cell *matCellDef="let element">
+                <span *ngIf="verdictLabel(rowVerdict(element)) as label; else noVerdict" class="app-verdict"
+                    [ngClass]="verdictClass(rowVerdict(element))">{{label}}</span>
+                <ng-template #noVerdict>–</ng-template>
+            </td>
+        </ng-container>
+
         <ng-container matColumnDef="owner">
             <th mat-header-cell *matHeaderCellDef>Vlastník</th>
             <td mat-cell *matCellDef="let element"> {{element.ownerId}} </td>

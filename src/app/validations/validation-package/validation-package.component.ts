@@ -6,6 +6,7 @@ import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
 import { dmfTypeLabel } from 'src/app/dmf-catalog';
 import { validationStateClass, validationStateLabel } from 'src/app/validation-state';
+import { ValidationSummary, problemCountClass, problemCountText, summaryExpected, verdictClass, verdictLabel } from 'src/app/validation-summary';
 
 @Component({
   selector: 'app-validation',
@@ -23,6 +24,15 @@ export class ValidationPackageComponent implements OnInit {
   stateClass = validationStateClass;
   stateLabel = validationStateLabel;
   typeLabel = dmfTypeLabel;
+
+  // výsledek validace ze souhrnu protokolu XML: 'loaded', 'unavailable' (protokol není, HTTP 404), 'error'
+  summary: ValidationSummary | undefined = undefined;
+  summaryState: 'loading' | 'loaded' | 'unavailable' | 'error' | undefined = undefined;
+  verdictLabel = verdictLabel;
+  verdictClass = verdictClass;
+  countText = problemCountText;
+  countClass = problemCountClass;
+  readonly levels: ('ERROR' | 'WARNING' | 'INFO')[] = ['ERROR', 'WARNING', 'INFO'];
 
   extractionLogExists = false;
   clamavLogExists = false;
@@ -44,6 +54,8 @@ export class ValidationPackageComponent implements OnInit {
   private resetLoadedData() {
     this.validation = undefined;
     this.loadError = undefined;
+    this.summary = undefined;
+    this.summaryState = undefined;
     this.extractionLogExists = false;
     this.clamavLogExists = false;
     this.executionLogExists = false;
@@ -59,6 +71,7 @@ export class ValidationPackageComponent implements OnInit {
         if (!current()) return;
         this.loadError = undefined;
         this.validation = result;
+        this.loadSummary(id, result?.state);
       },
       error: err => {
         if (!current()) return;
@@ -72,6 +85,28 @@ export class ValidationPackageComponent implements OnInit {
     this.backend.checkExecutionLogExists(id).subscribe({ next: () => { if (current()) this.executionLogExists = true; }, error: none });
     this.backend.checkValidationLogTxtExists(id).subscribe({ next: () => { if (current()) this.validationLogTxtExists = true; }, error: none });
     this.backend.checkValidationLogXmlExists(id).subscribe({ next: () => { if (current()) this.validationLogXmlExists = true; }, error: none });
+  }
+
+  // souhrn se načte jednou, až je validace ve stavu, kdy protokol existuje (opakované načtení detailu ho nemění);
+  // po chybě serveru se při dalším načtení detailu zkusí znovu
+  private loadSummary(id: string, state: string | undefined) {
+    if (!summaryExpected(state) || (this.summaryState && this.summaryState !== 'error')) return;
+    this.summaryState = 'loading';
+    this.backend.getValidationSummary(id).subscribe({
+      next: result => {
+        if (id !== this.id) return;
+        this.summary = result;
+        this.summaryState = (result?.verdict || result?.problems) ? 'loaded' : 'unavailable';
+      },
+      error: err => {
+        if (id !== this.id) return;
+        this.summaryState = err?.status === 404 ? 'unavailable' : 'error';
+      }
+    });
+  }
+
+  showSummary() {
+    return summaryExpected(this.validation?.['state']);
   }
 
   extractionLogAvailable() {
