@@ -1,7 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
 
+/* Barvy desktopové aplikace Komplexní validátor 3.0 (base.css, .root), stejné názvy s předponou --kv- */
+:root {
+  --kv-primary: #1565c0;
+  --kv-primary-hover: #0d47a1;
+  --kv-primary-tint: #e3f0fc;
+  --kv-bg: #f4f4f4;
+  --kv-surface: #ffffff;
+  --kv-border: #d4d4d4;
+  --kv-border-strong: #a8a8a8;
+  --kv-table-header: #ececec;
+  --kv-text: #262626;
+  --kv-text-muted: #5c5c5c;
+  --kv-link: #0d47a1;
+  --kv-ok: #2e7d32;
+  --kv-ok-tint: #e3f2e4;
+  --kv-error: #c62828;
+  --kv-error-tint: #fbe4e4;
+  --kv-warning: #8a5200; /* text na světlém podkladu; desktop má #b26a00 pro značky */
+  --kv-warning-tint: #fff1d6;
+  --kv-info: #1565c0;
+  --kv-info-tint: #e3f0fc;
+}
+
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background-color: var(--kv-bg); color: var(--kv-text); }
+a { color: var(--kv-link); }
 
 /* Chip se stavem validace (přehled i detail), třídy z app/validation-state.ts */
 .app-state-chip {
@@ -14,33 +38,34 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 }
 
 .app-state-finished {
-  background-color: #e8eaed;
-  color: #37474f;
+  background-color: var(--kv-surface);
+  color: var(--kv-text);
+  box-shadow: inset 0 0 0 1px var(--kv-border-strong);
 }
 
 .app-state-error {
-  background-color: #fdecea;
-  color: #b71c1c;
+  background-color: var(--kv-error-tint);
+  color: var(--kv-error);
 }
 
 .app-state-canceled {
-  background-color: #eceff1;
-  color: #546e7a;
+  background-color: var(--kv-table-header);
+  color: var(--kv-text-muted);
 }
 
 .app-state-running {
-  background-color: #e3f2fd;
-  color: #0d47a1;
+  background-color: var(--kv-info-tint);
+  color: var(--kv-info);
 }
 
 .app-state-waiting {
-  background-color: #fff8e1;
-  color: #7a5c00;
+  background-color: var(--kv-warning-tint);
+  color: var(--kv-warning);
 }
 
 .app-state-other {
-  background-color: #f5f5f5;
-  color: #616161;
+  background-color: var(--kv-table-header);
+  color: var(--kv-text-muted);
 }
 
 /* Rozbalený výběr typu dokumentu: všech 11 typů a nadpisy skupin se vejde bez zkrácení */

@@ -1,0 +1,22 @@
+// Téma Angular Material v barvách desktopové aplikace Komplexní validátor 3.0
+// (modules/guiModule/src/main/resources/css/base.css v repozitáři komplexni-validator):
+// primární #1565c0 je odstín 800 palety blue, chyba #c62828 odstín 800 palety red.
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$kv-primary: mat.define-palette(mat.$blue-palette, 800, 600, 900);
+$kv-accent: mat.define-palette(mat.$blue-palette, 800, 600, 900);
+$kv-warn: mat.define-palette(mat.$red-palette, 800);
+
+$kv-typography: mat.define-typography-config();
+
+$kv-theme: mat.define-light-theme((
+  color: (primary: $kv-primary, accent: $kv-accent, warn: $kv-warn),
+  typography: $kv-typography,
+  density: 0,
+));
+
+@include mat.all-component-themes($kv-theme);
+// Písmo běžného textu a nadpisů (třída mat-typography na <body>); hotové téma indigo-pink ho obsahovalo také
+@include mat.typography-hierarchy($kv-typography);

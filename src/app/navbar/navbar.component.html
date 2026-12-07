@@ -1,7 +1,8 @@
-<mat-toolbar color="primary" fxLayout="row">
+<mat-toolbar class="app-toolbar" fxLayout="row">
   <div fxFlex>
-    <a routerLink="/" class="app-logo" fxLayout="row" routerLinkActive="true">
-      Komplexní validátor
+    <a routerLink="/" class="app-logo">
+      <img src="assets/app-icon.svg" alt="" class="app-logo-icon">
+      <span>Komplexní validátor</span>
     </a>
   </div>
   <div>
@@ -13,7 +14,7 @@
         balíček</a>
     </div>
     <div class="app-navbar-item" *ngIf="isLoggedIn()">
-      <a routerLink="/validations/package" routerLinkActive="active" mat-button class="app-navbar-item-a">Přehled validací</a>
+      <a routerLink="/validations/package" [class.active]="isValidationsActive()" mat-button class="app-navbar-item-a">Přehled validací</a>
     </div>
     <div class="app-navbar-item" *ngIf="isAdmin()">
       <a routerLink="/quotas" routerLinkActive="active" mat-button class="app-navbar-item-a">Kvóty</a>

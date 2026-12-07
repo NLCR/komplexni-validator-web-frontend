@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#3f51b5"/>
-  <text x="32" y="47" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="bold" fill="#ffffff" text-anchor="middle">V</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Favicon Komplexniho validatoru: ve svetlem rezimu modry dokument se zelenym razitkem v bilem lemu,
+       v tmavem rezimu bily dokument se zelenym razitkem v bilem lemu (ikona pro tmavy podklad) -->
+  <style>
+    .dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .light { display: none; }
+      .dark { display: inline; }
+    }
+  </style>
+  <g class="light">
+    <path d="M7 2h23l10 10v34H7z" fill="#1565c0"/>
+    <circle cx="31" cy="32" r="13" fill="#2e7d32" stroke="#ffffff" stroke-width="4"/>
+    <path d="M23 32.5l5.8 5.8 10.4-11.8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="dark">
+    <path d="M7 2h23l10 10v34H7z" fill="#ffffff"/>
+    <circle cx="31" cy="32" r="13.5" fill="#2e7d32" stroke="#ffffff" stroke-width="3.4"/>
+    <path d="M23 32.5l5.8 5.8 10.4-11.8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
