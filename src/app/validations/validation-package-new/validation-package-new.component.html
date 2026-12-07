@@ -72,7 +72,7 @@
                         accept="application/zip" [disabled]="waitingForBackend">
                     <div class="file-upload">
                         <button type="button" mat-stroked-button color="primary" class="upload-btn" (click)="fileUpload.click()"
-                            [disabled]="waitingForBackend || userQuotasReached">
+                            [disabled]="waitingForBackend || userQuotasReached || quotaLoadError">
                             <mat-icon>attach_file</mat-icon>
                             Vybrat ZIP soubor balíčku
                         </button>
@@ -84,13 +84,18 @@
                         <div>
                             velikost: {{getPackageSizeMB()}} MB
                         </div>
-                        <div *ngIf="packageTooBig()" class="app-page-validation-package-new-size-error">
+                        <div *ngIf="packageTooBig() && !quotaLoadError" class="app-page-validation-package-new-size-error">
                             Soubor je příliš velký. Maximální povolená velikost je
                             {{maxPackageSizeMB}}
                             MB.
                         </div>
                     </div>
                 </form>
+            </div>
+
+            <div *ngIf="quotaLoadError" class="app-page-validation-package-new-size-error">
+                Ze serveru se nepodařilo načíst limity (kvóty), proto teď nelze balíček nahrát. Zkuste stránku
+                načíst znovu.
             </div>
 
             <div class="app-page-validation-package-new-progressbar-container">

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
 import { dmfTypeGroups, dmfVersionLabel, dmfVersionsOf, dmfProfileIdsOf } from 'src/app/dmf-catalog';
+import { uploadErrorReason } from 'src/app/upload-error';
 
 @Component({
   selector: 'app-validation-xml',
@@ -58,8 +59,7 @@ export class ValidationXmlComponent {
         // this.cleanForm();
         this.snackBar.open("Validace byla dokončena", "Zavřít", { duration: 3000 });
       }, error => {
-        console.log(error);
-        this.snackBar.open("Chyba při validování XML", "Zavřít", { duration: 10000 })
+        this.snackBar.open("XML se nepodařilo zvalidovat: " + uploadErrorReason(error?.status, error?.error), "Zavřít", { duration: 10000 })
         this.waitingForBackend = false;
       })
     }

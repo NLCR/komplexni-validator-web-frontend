@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
 import { dmfTypeGroups, dmfVersionLabel, dmfVersionNumber, dmfVersionsOf } from 'src/app/dmf-catalog';
+import { uploadErrorReason } from 'src/app/upload-error';
 
 @Component({
   selector: 'app-new-validation',
@@ -42,20 +43,31 @@ export class ValidationPackageNewComponent implements OnInit {
   iAmAdmin = false;
   iAmVerified = false;
 
+  // kvóty nebo počty validací se nepodařilo načíst: bez nich nelze ověřit velikost souboru ani limit
+  quotaLoadError = false;
+
   ngOnInit(): void {
     this.waitingForBackend = true;
-    this.backend.getQuotas().subscribe(result => {
-      console.log(result);
-      this.maxPackageSizeMB = result.maxUploadSizeMB;
-      this.userUnverifiedMaxActiveJobs = result.userUnverifiedMaxActiveJobs;
-      this.userUnverifiedMaxInactiveJobs = result.userUnverifiedMaxInactiveJobs;
-      this.userVerifiedMaxActiveJobs = result.userVerifiedMaxActiveJobs;
-      this.userVerifiedMaxInactiveJobs = result.userVerifiedMaxInactiveJobs;
-      this.backend.getValidationCounters().subscribe(result => {
-        console.log(result);
-        this.processCounters(result);
-        this.waitingForBackend = false;
-      });
+    const loadFailed = () => {
+      this.quotaLoadError = true;
+      this.waitingForBackend = false;
+    };
+    this.backend.getQuotas().subscribe({
+      next: result => {
+        this.maxPackageSizeMB = result.maxUploadSizeMB;
+        this.userUnverifiedMaxActiveJobs = result.userUnverifiedMaxActiveJobs;
+        this.userUnverifiedMaxInactiveJobs = result.userUnverifiedMaxInactiveJobs;
+        this.userVerifiedMaxActiveJobs = result.userVerifiedMaxActiveJobs;
+        this.userVerifiedMaxInactiveJobs = result.userVerifiedMaxInactiveJobs;
+        this.backend.getValidationCounters().subscribe({
+          next: result => {
+            this.processCounters(result);
+            this.waitingForBackend = false;
+          },
+          error: loadFailed
+        });
+      },
+      error: loadFailed
     });
   }
 
@@ -84,8 +96,7 @@ export class ValidationPackageNewComponent implements OnInit {
           this.router.navigate(['validations', 'package', validationId]);
         });
       }, error => {
-        console.log(error);
-        this.snackBar.open("Chyba při nahrávání balíčku", "Zavřít")
+        this.snackBar.open("Balíček se nepodařilo nahrát: " + uploadErrorReason(error?.status, error?.error), "Zavřít")
         this.waitingForBackend = false;
       })
     }
@@ -121,7 +132,7 @@ export class ValidationPackageNewComponent implements OnInit {
   }
 
   formIsValid() {
-    return this.fileSelected && !this.packageTooBig();
+    return this.fileSelected && !this.packageTooBig() && !this.quotaLoadError;
   }
 
   onFileSelected(event: any) {
