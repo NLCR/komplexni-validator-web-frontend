@@ -1,4 +1,4 @@
-/* Modrá lišta jako pruh nabídky a hlavičky dialogů desktopové aplikace: bílý text, aktivní položka zesvětlená */
+/* Modrá lišta jako pruh nabídky a hlavičky dialogů desktopové aplikace: bílý text, aktivní položka tmavší */
 .app-toolbar {
     background-color: var(--kv-primary);
     color: #fff;
@@ -30,21 +30,41 @@
     margin-right: 10px;
 }
 
+/* Mezera mezi tlačítky položek asi 20 px: 2 × (4 + 2 + 4) */
 .app-navbar-item {
     display: inline;
-    padding: 10px 2px;
+    padding: 10px 4px;
     margin: 2px;
 }
 
 .app-navbar-item-a {
     color: #fff;
-    margin: 2px;
+    margin: 2px 4px;
     font-size: medium;
 }
 
+/* Na telefonu původní hustší rozestup (asi 12 px), jinak se lišta běžného uživatele zalomí do třetího řádku */
+@media (max-width: 599px) {
+    .app-navbar-item {
+        padding: 10px 2px;
+    }
+
+    .app-navbar-item-a {
+        margin: 2px;
+    }
+}
+
+/* Aktivní položka jako rozbalená položka pruhu nabídky v desktopu (base.css: -kv-primary-hover);
+   bílá na #0d47a1 má kontrast 8,6:1 (zesvětlení rgba(255,255,255,.18) mělo 4,03:1) */
 .app-navbar-item-a.active {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: var(--kv-primary-hover);
     color: #fff;
+}
+
+/* Fokus klávesnicí bílým obrysem, aby byl vidět i na tmavší aktivní položce */
+.app-navbar-item-a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
 }
 
 .profile-image-container {
