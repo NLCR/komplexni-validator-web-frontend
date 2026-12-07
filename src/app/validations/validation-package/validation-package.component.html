@@ -3,8 +3,9 @@
         <mat-card-content>
             <ng-container [ngSwitch]="loadError">
                 <span *ngSwitchCase="'not-found'">Validace s id {{id}} neexistuje.</span>
-                <span *ngSwitchCase="'no-access'">K validaci s id {{id}} nemáte přístup (vidí ji jen její vlastník
-                    a správce), nebo vypršelo přihlášení.</span>
+                <span *ngSwitchCase="'no-access'">K validaci s id {{id}} nemáte přístup. Vidí ji jen její vlastník
+                    a správce.</span>
+                <span *ngSwitchCase="'session-expired'">Přihlášení vypršelo. Přihlaste se prosím znovu.</span>
                 <span *ngSwitchDefault>Validaci s id {{id}} se nepodařilo načíst ze serveru.</span>
             </ng-container>
             <div class="app-page-validation-package-error-link"><a routerLink="/validations/package">Zpět na přehled validací</a></div>

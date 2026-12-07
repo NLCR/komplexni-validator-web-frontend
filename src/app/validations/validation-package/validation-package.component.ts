@@ -16,8 +16,9 @@ export class ValidationPackageComponent implements OnInit {
 
   id = "";
   validation = undefined;
-  // chyba načtení validace: 'not-found' (HTTP 404), 'no-access' (HTTP 401/403), 'other'
-  loadError: 'not-found' | 'no-access' | 'other' | undefined = undefined;
+  // chyba načtení validace: 'not-found' (HTTP 404), 'no-access' (HTTP 403, přihlášený uživatel není vlastník ani
+  // správce), 'session-expired' (HTTP 401, interceptor zároveň odhlásí), 'other'
+  loadError: 'not-found' | 'no-access' | 'session-expired' | 'other' | undefined = undefined;
 
   stateClass = validationStateClass;
   stateLabel = validationStateLabel;
@@ -34,27 +35,43 @@ export class ValidationPackageComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       this.id = params['id'];
+      // jiná validace (změna :id bez opuštění stránky): data předchozí se nesmí ukazovat, než se načte nová
+      this.resetLoadedData();
       this.loadValidation(this.id);
     });
   }
 
+  private resetLoadedData() {
+    this.validation = undefined;
+    this.loadError = undefined;
+    this.extractionLogExists = false;
+    this.clamavLogExists = false;
+    this.executionLogExists = false;
+    this.validationLogTxtExists = false;
+    this.validationLogXmlExists = false;
+  }
+
   loadValidation(id: string) {
+    // odpověď pro validaci, ze které se mezitím přešlo jinam, se zahodí
+    const current = () => id === this.id;
     this.backend.getValidation(id).subscribe({
       next: result => {
+        if (!current()) return;
         this.loadError = undefined;
         this.validation = result;
       },
       error: err => {
-        this.loadError = err?.status === 404 ? 'not-found' : (err?.status === 401 || err?.status === 403) ? 'no-access' : 'other';
+        if (!current()) return;
+        this.loadError = err?.status === 404 ? 'not-found' : err?.status === 403 ? 'no-access' : err?.status === 401 ? 'session-expired' : 'other';
       }
     })
     // log, který neexistuje, není chyba: HEAD vrátí 404 a tlačítko se prostě nenabídne
     const none = () => { };
-    this.backend.checkExtractionLogExists(id).subscribe({ next: () => this.extractionLogExists = true, error: none });
-    this.backend.checkClamavLogExists(id).subscribe({ next: () => this.clamavLogExists = true, error: none });
-    this.backend.checkExecutionLogExists(id).subscribe({ next: () => this.executionLogExists = true, error: none });
-    this.backend.checkValidationLogTxtExists(id).subscribe({ next: () => this.validationLogTxtExists = true, error: none });
-    this.backend.checkValidationLogXmlExists(id).subscribe({ next: () => this.validationLogXmlExists = true, error: none });
+    this.backend.checkExtractionLogExists(id).subscribe({ next: () => { if (current()) this.extractionLogExists = true; }, error: none });
+    this.backend.checkClamavLogExists(id).subscribe({ next: () => { if (current()) this.clamavLogExists = true; }, error: none });
+    this.backend.checkExecutionLogExists(id).subscribe({ next: () => { if (current()) this.executionLogExists = true; }, error: none });
+    this.backend.checkValidationLogTxtExists(id).subscribe({ next: () => { if (current()) this.validationLogTxtExists = true; }, error: none });
+    this.backend.checkValidationLogXmlExists(id).subscribe({ next: () => { if (current()) this.validationLogXmlExists = true; }, error: none });
   }
 
   extractionLogAvailable() {
