@@ -12,8 +12,18 @@ export type ProblemLevel = 'ERROR' | 'WARNING' | 'INFO';
 // Protokol XML vzniká po dokončení validace a zůstává i po archivaci (archivace maže jen balíček).
 const STATES_WITH_PROTOCOL = ['FINISHED', 'TO_BE_ARCHIVED', 'ARCHIVING', 'ARCHIVED'];
 
+// Ve stavu chyba protokol být může a nemusí: validátor ho vytvoří i u balíčku, u kterého nejde určit typ dokumentu
+// a verzi DMF (dva soubory METS, chybějící info apod.), ale ne když validace vůbec nezačala (např. chyba rozbalení).
+const STATES_WITH_POSSIBLE_PROTOCOL = ['ERROR'];
+
+// má se souhrn zkusit načíst
 export function summaryExpected(state: string | undefined): boolean {
-  return !!state && STATES_WITH_PROTOCOL.includes(state);
+  return !!state && (STATES_WITH_PROTOCOL.includes(state) || STATES_WITH_POSSIBLE_PROTOCOL.includes(state));
+}
+
+// chybějící souhrn je v tomto stavu běžný a nehlásí se jako „výsledek není k dispozici“
+export function summaryOptional(state: string | undefined): boolean {
+  return !!state && STATES_WITH_POSSIBLE_PROTOCOL.includes(state);
 }
 
 export function verdictLabel(verdict: string | undefined): string | undefined {

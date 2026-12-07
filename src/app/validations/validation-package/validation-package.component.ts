@@ -6,7 +6,7 @@ import { BackendService } from 'src/app/services/backend.service';
 import { UserService } from 'src/app/services/user.service';
 import { dmfTypeLabel } from 'src/app/dmf-catalog';
 import { validationStateClass, validationStateLabel } from 'src/app/validation-state';
-import { ValidationSummary, problemCountClass, problemCountText, summaryExpected, verdictClass, verdictLabel } from 'src/app/validation-summary';
+import { ValidationSummary, problemCountClass, problemCountText, summaryExpected, summaryOptional, verdictClass, verdictLabel } from 'src/app/validation-summary';
 
 @Component({
   selector: 'app-validation',
@@ -105,8 +105,11 @@ export class ValidationPackageComponent implements OnInit {
     });
   }
 
+  // karta s výsledkem; ve stavu chyba jen když se souhrn opravdu načetl (protokol tam být nemusí)
   showSummary() {
-    return summaryExpected(this.validation?.['state']);
+    const state = this.validation?.['state'];
+    if (summaryOptional(state)) return this.summaryState === 'loaded';
+    return summaryExpected(state);
   }
 
   extractionLogAvailable() {

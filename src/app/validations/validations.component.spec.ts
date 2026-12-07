@@ -18,10 +18,13 @@ describe('ValidationsComponent', () => {
     { id: 'v-old', state: 'FINISHED', packageName: 'c' },
     { id: 'v-running', state: 'EXECUTING', packageName: 'd' },
     { id: 'v-error', state: 'ERROR', packageName: 'e' },
+    // chyba s protokolem: balíček, u kterého validátor neurčil typ a verzi DMF
+    { id: 'v-error-protocol', state: 'ERROR', packageName: 'f' },
   ];
   const SUMMARIES: { [id: string]: any } = {
     'v-invalid': { verdict: 'INVALID', problems: { total: 349, ERROR: 9, WARNING: 47, INFO: 293 } },
     'v-valid': { verdict: 'VALID', problems: { total: 3, ERROR: 0, WARNING: 0, INFO: 3 } },
+    'v-error-protocol': { verdict: 'INVALID', problems: { total: 1, ERROR: 1, WARNING: 0, INFO: 0 } },
   };
 
   beforeEach(async () => {
@@ -45,16 +48,16 @@ describe('ValidationsComponent', () => {
     return Array.from(rows).map(r => (r.querySelector('td.mat-column-verdict') as HTMLElement).innerText.trim());
   }
 
-  it('sloupec Výsledek: verdikt u dokončených s protokolem, jinak pomlčka; souhrn jen pro dokončené', fakeAsync(() => {
+  it('sloupec Výsledek: verdikt u dokončených a chybových s protokolem, jinak pomlčka; souhrn jen pro dokončené a chybové', fakeAsync(() => {
     fixture = TestBed.createComponent(ValidationsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
     tick();
     fixture.detectChanges();
-    expect(verdictCells()).toEqual(['Nevalidní', 'Validní', '–', '–', '–']);
+    expect(verdictCells()).toEqual(['Nevalidní', 'Validní', '–', '–', '–', 'Nevalidní']);
     const invalid = (fixture.nativeElement as HTMLElement).querySelector('tr.mat-mdc-row td.mat-column-verdict span') as HTMLElement;
     expect(invalid.classList).toContain('app-verdict-invalid');
-    expect(summaryCalls.sort()).toEqual(['v-invalid', 'v-old', 'v-valid']);
+    expect(summaryCalls.sort()).toEqual(['v-error', 'v-error-protocol', 'v-invalid', 'v-old', 'v-valid']);
     discardPeriodicTasks();
   }));
 
@@ -89,7 +92,7 @@ describe('ValidationsComponent', () => {
     fixture.detectChanges();
     tick(ValidationsComponent.REFRESH_INTERVAL_MS * 2);
     fixture.detectChanges();
-    expect(summaryCalls.length).toBe(3);
+    expect(summaryCalls.length).toBe(5);
     expect(verdictCells()[0]).toBe('Nevalidní');
     discardPeriodicTasks();
   }));

@@ -1,4 +1,4 @@
-import { problemCountClass, problemCountText, summaryExpected, verdictClass, verdictLabel } from './validation-summary';
+import { problemCountClass, problemCountText, summaryExpected, summaryOptional, verdictClass, verdictLabel } from './validation-summary';
 
 // Očekávané texty podle desktopové aplikace (ResultTexts: „1 chyba“, „2 chyby“, „5 chyb“, „0 chyb“, „1 varování“,
 // „1 informace“, „2 informace“, „5 informací“, „0 informací“) a zadání balíku 2 (C1).
@@ -46,12 +46,19 @@ describe('validation-summary', () => {
     expect(verdictLabel('UNKNOWN')).toBeUndefined();
   });
 
-  it('souhrn se čeká jen u stavů, kdy protokol existuje (dokončeno, archivace)', () => {
-    for (const s of ['FINISHED', 'TO_BE_ARCHIVED', 'ARCHIVING', 'ARCHIVED']) {
+  it('souhrn se načítá u stavů, kdy protokol existuje (dokončeno, archivace) nebo existovat může (chyba)', () => {
+    for (const s of ['FINISHED', 'TO_BE_ARCHIVED', 'ARCHIVING', 'ARCHIVED', 'ERROR']) {
       expect(summaryExpected(s)).withContext(s).toBeTrue();
     }
-    for (const s of ['READY_FOR_EXTRACTION', 'EXTRACTING', 'EXECUTING', 'ERROR', 'CANCELED', 'TO_BE_DELETED', 'DELETED', undefined]) {
+    for (const s of ['READY_FOR_EXTRACTION', 'EXTRACTING', 'EXECUTING', 'CANCELED', 'TO_BE_DELETED', 'DELETED', undefined]) {
       expect(summaryExpected(s)).withContext(String(s)).toBeFalse();
+    }
+  });
+
+  it('chybějící souhrn je běžný jen ve stavu chyba', () => {
+    expect(summaryOptional('ERROR')).toBeTrue();
+    for (const s of ['FINISHED', 'TO_BE_ARCHIVED', 'ARCHIVING', 'ARCHIVED', 'EXECUTING', 'CANCELED', undefined]) {
+      expect(summaryOptional(s)).withContext(String(s)).toBeFalse();
     }
   });
 });
