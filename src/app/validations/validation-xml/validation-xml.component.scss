@@ -20,8 +20,7 @@
 }
 
 .app-page-validation-xml-new-size-error {
-    text-decoration: wavy;
-    color: red;
+    color: var(--kv-error);
 }
 
 .app-page-validation-xml-new-result {
@@ -29,13 +28,14 @@
     margin: 8px;
 }
 
+/* barvy z palety --kv-*: red na podkladu #f4f4f4 měl kontrast 3,6:1, darkgoldenrod 3,0:1 (WCAG AA chce 4,5:1) */
 .app-page-validation-xml-new-result-line-error {
-    color: red;
+    color: var(--kv-error);
     font-weight: bold;
 }
 
 .app-page-validation-xml-new-result-line-warning {
-    color: darkgoldenrod;
+    color: var(--kv-warning);
 }
 
 .app-page-validation-xml-new-result-line-info {
