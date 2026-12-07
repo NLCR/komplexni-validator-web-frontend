@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { QuotasComponent } from './quotas.component';
+import { TEST_IMPORTS, TEST_PROVIDERS } from '../testing/test-setup';
 
 describe('QuotasComponent', () => {
   let component: QuotasComponent;
@@ -8,7 +9,8 @@ describe('QuotasComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuotasComponent ]
+      declarations: [ QuotasComponent ],
+      imports: TEST_IMPORTS, providers: [...TEST_PROVIDERS]
     })
     .compileComponents();
   });

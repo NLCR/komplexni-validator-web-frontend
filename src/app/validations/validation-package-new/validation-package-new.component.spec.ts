@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ValidationPackageNewComponent } from './validation-package-new.component';
+import { TEST_IMPORTS, TEST_PROVIDERS } from '../../testing/test-setup';
 
 describe('NewValidationComponent', () => {
   let component: ValidationPackageNewComponent;
@@ -8,7 +9,8 @@ describe('NewValidationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ValidationPackageNewComponent ]
+      declarations: [ ValidationPackageNewComponent ],
+      imports: TEST_IMPORTS, providers: [...TEST_PROVIDERS]
     })
     .compileComponents();
   });
