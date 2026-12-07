@@ -1,11 +1,11 @@
-<mat-toolbar class="app-toolbar" fxLayout="row">
-  <div fxFlex>
+<mat-toolbar class="app-toolbar">
+  <div>
     <a routerLink="/" class="app-logo">
       <img src="assets/app-icon.svg" alt="" class="app-logo-icon">
       <span>Komplexní validátor</span>
     </a>
   </div>
-  <div>
+  <div class="app-navbar-items">
     <div class="app-navbar-item" *ngIf="isLoggedIn()">
       <a routerLink="/validations/xml" routerLinkActive="active" mat-button class="app-navbar-item-a">Validovat XML</a>
     </div>

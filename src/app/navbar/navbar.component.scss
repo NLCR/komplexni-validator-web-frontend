@@ -2,6 +2,16 @@
 .app-toolbar {
     background-color: var(--kv-primary);
     color: #fff;
+    /* Na úzkém okně (telefon) se položky zalomí do dalších řádků místo přetečení za okraj; výška podle obsahu */
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+    white-space: normal;
+}
+
+/* Skupina položek sdílí řádek s logem, dokud má aspoň 300 px; jinak přejde pod logo na celou šířku */
+.app-navbar-items {
+    flex: 1 1 300px;
 }
 
 .app-logo {
