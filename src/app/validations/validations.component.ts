@@ -51,6 +51,10 @@ export class ValidationsComponent implements OnInit, OnDestroy {
 
   private refreshSubscription?: Subscription;
 
+  // stav načítání pro hlášku pod tabulkou: dokud nepřijde první odpověď, prázdná tabulka neznamená „žádné validace“
+  loaded = false;
+  loadError = false;
+
   handlePageEvent(event: any) {
     this.paginatorPageIndex = event.pageIndex;
     this.paginatorPageSize = event.pageSize;
@@ -70,7 +74,10 @@ export class ValidationsComponent implements OnInit, OnDestroy {
     this.refreshSubscription = interval(ValidationsComponent.REFRESH_INTERVAL_MS)
       .pipe(
         startWith(0),
-        switchMap(() => this.backend.getValidations().pipe(catchError(() => EMPTY)))
+        switchMap(() => this.backend.getValidations().pipe(catchError(() => {
+          this.loadError = true;
+          return EMPTY;
+        })))
       )
       .subscribe(result => {
         this.applyValidations(result);
@@ -88,6 +95,8 @@ export class ValidationsComponent implements OnInit, OnDestroy {
   }
 
   private applyValidations(result: any) {
+    this.loaded = true;
+    this.loadError = false;
     this.validations = result;
     this.validationsInTable = this.extractSubarray(result, this.paginatorPageIndex, this.paginatorPageSize);
   }

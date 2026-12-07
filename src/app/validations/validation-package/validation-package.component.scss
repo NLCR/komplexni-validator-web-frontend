@@ -19,3 +19,11 @@ mat-card-header {
 .mat-card {
     max-width: 400px;
 }
+
+.app-page-validation-package-error {
+    color: var(--kv-error);
+}
+
+.app-page-validation-package-error-link {
+    margin-top: 8px;
+}

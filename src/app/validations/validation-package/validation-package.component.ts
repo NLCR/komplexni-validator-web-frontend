@@ -16,6 +16,8 @@ export class ValidationPackageComponent implements OnInit {
 
   id = "";
   validation = undefined;
+  // chyba načtení validace: 'not-found' (HTTP 404), 'no-access' (HTTP 401/403), 'other'
+  loadError: 'not-found' | 'no-access' | 'other' | undefined = undefined;
 
   stateClass = validationStateClass;
   stateLabel = validationStateLabel;
@@ -37,9 +39,14 @@ export class ValidationPackageComponent implements OnInit {
   }
 
   loadValidation(id: string) {
-    this.backend.getValidation(id).subscribe(result => {
-      this.validation = result;
-      //console.log(result);
+    this.backend.getValidation(id).subscribe({
+      next: result => {
+        this.loadError = undefined;
+        this.validation = result;
+      },
+      error: err => {
+        this.loadError = err?.status === 404 ? 'not-found' : (err?.status === 401 || err?.status === 403) ? 'no-access' : 'other';
+      }
     })
     // log, který neexistuje, není chyba: HEAD vrátí 404 a tlačítko se prostě nenabídne
     const none = () => { };

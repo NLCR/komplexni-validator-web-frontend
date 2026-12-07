@@ -65,4 +65,13 @@
     </table>
     </div>
 
+    <div class="app-table-message" *ngIf="!loaded && !loadError">Načítám přehled validací…</div>
+    <div class="app-table-message" *ngIf="loaded && !loadError && validations.length === 0">
+        Zatím tu nejsou žádné validace. Balíček k validaci nahrajete na stránce
+        <a routerLink="/validations/package/new">Validovat balíček</a>.
+    </div>
+    <div class="app-table-message app-table-message-error" *ngIf="loadError">
+        Přehled validací se nepodařilo načíst ze serveru. Další pokus proběhne automaticky za 10 sekund.
+    </div>
+
 </div>

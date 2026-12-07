@@ -31,3 +31,15 @@ table {
     word-wrap: break-word;
     white-space: normal;
 }
+
+/* Hláška pod tabulkou: načítání, žádné validace, chyba načtení */
+.app-table-message {
+    padding: 16px;
+    background-color: var(--kv-surface);
+    color: var(--kv-text-muted);
+}
+
+.app-table-message-error {
+    background-color: var(--kv-error-tint);
+    color: var(--kv-error);
+}
