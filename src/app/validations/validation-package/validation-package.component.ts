@@ -178,6 +178,7 @@ export class ValidationPackageComponent implements OnInit {
     if (!this.validation || !this.validationLogXmlExists) return false;
     switch (this.validation['state']) {
       case 'FINISHED':
+      case 'ERROR': //protokol vznikne i u balicku, u ktereho validator neurcil typ a verzi DMF; jinak chybi
       case 'TO_BE_ARCHIVED':
       case 'ARCHIVING':
       case 'ARCHIVED':
