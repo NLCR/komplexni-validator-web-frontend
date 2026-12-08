@@ -1,7 +1,7 @@
 // Katalog typů dokumentů, verzí fDMF a názvů profilů Komplexního validátoru.
 // NEUPRAVOVAT RUČNĚ, vygenerováno nástrojem tools/generate-dmf-catalog.mjs (viz README).
-// Zdroj: komplexni-validator/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig (větev slouceni-vep, commit 36a7fee6)
-// Vygenerováno: 2026-11-27
+// Zdroj: komplexni-validator/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig (větev master, commit 527d09c8)
+// Vygenerováno: 2026-12-08
 // Zkratky typů (mon, per, fdu, emo, epe, sep, adg, adf, adi, adn, dad) jsou i zkratky v CLI parametrech --preferred/forced-dmf-<typ>-version.
 // Katalog musí odpovídat config dir nasazenému na backendu (job-execution-service a upload-service).
 
